@@ -2,6 +2,8 @@
 IDENTITY = "envy.node@r0"
 EXPORTABLE = true
 
+require("lib.needs_envy_0_8")(IDENTITY)
+
 local platform = require("lib.platform")
 local versions = require("lib.versions")
 
@@ -37,21 +39,20 @@ PRODUCTS = {
 }
 
 -- npm's default prefix is the node install itself, so without a prefix of its own
--- `npm install -g` would write into the cache. The prefix, npm's cache and
--- corepack's (node 24 and older ship it) all land under `<root>/.envy`. The npm
--- names are lowercase because npm exports its config to child processes that way,
--- and a second spelling of one name leaves which wins to npm.
+-- `npm install -g` would write into the cache. The prefix, npm's cache and corepack's
+-- (node 24 and older ship it) all land in the state dir. The npm names are lowercase
+-- because npm exports its config to child processes that way, and a second spelling
+-- of one name leaves which wins to npm.
 --
--- node-gyp's header cache stays per-user: its `devdir` is not an npm config, and
--- npm warns on every run about an `npm_config_` name it does not know.
-ENV = function(pkg_path, root)
-  local npm = envy.path.join(root, ".envy", "npm")
+-- node-gyp's header cache stays per-user: its `devdir` is not an npm config, and npm
+-- warns on every run about an `npm_config_` name it does not know.
+ENV = function(pkg_dir, pkg_state_dir)
   return {
-    npm_config_prefix = npm,
-    npm_config_cache = envy.path.join(npm, "cache"),
-    COREPACK_HOME = envy.path.join(root, ".envy", "corepack"),
-    PATH = { prepend = platform.WINDOWS and { pkg_path, npm }
-        or { envy.path.join(pkg_path, "bin"), envy.path.join(npm, "bin") } },
+    npm_config_prefix = pkg_state_dir,
+    npm_config_cache = envy.path.join(pkg_state_dir, "cache"),
+    COREPACK_HOME = envy.path.join(pkg_state_dir, "corepack"),
+    PATH = { prepend = platform.WINDOWS and { pkg_dir, pkg_state_dir }
+        or { envy.path.join(pkg_dir, "bin"), envy.path.join(pkg_state_dir, "bin") } },
   }
 end
 

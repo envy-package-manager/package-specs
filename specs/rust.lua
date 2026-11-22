@@ -2,6 +2,8 @@
 IDENTITY = "envy.rust@r0"
 EXPORTABLE = true
 
+require("lib.needs_envy_0_8")(IDENTITY)
+
 local versions = require("lib.versions")
 
 local hashes -- version -> sha256 of its channel manifest, populated at the bottom of this file
@@ -31,41 +33,12 @@ OPTIONS = function()
   })
 end
 
--- The `[pkg.<name>.target.<triple>]` tables of a channel manifest, and its
--- `[renames]` (clippy -> clippy-preview). Every key this reads is a flat
--- `key = value` line, so a line scan is all the TOML it needs.
-local function read_manifest(path)
-  local pkgs, renames, section = {}, {}, nil
-  local f = assert(io.open(path, "rb"))
-  for line in f:lines() do
-    local header = line:match("^%[([^%[%]]+)%]$")
-    if header then
-      local name, target = header:match('^pkg%.([^.]+)%.target%."?([^"]+)"?$')
-      local from = header:match("^renames%.(.+)$")
-      section = (name or from) and {} or nil
-      if name then
-        pkgs[name] = pkgs[name] or {}
-        pkgs[name][target] = section
-      elseif from then
-        renames[from] = section
-      end
-    elseif line:match("^%[%[") then
-      section = nil
-    elseif section then
-      local key, value = line:match('^([%w_]+) = "?([^"]*)"?$')
-      if key then section[key] = value end
-    end
-  end
-  f:close()
-  return pkgs, renames
-end
-
--- Trust runs through the manifest: its hash is pinned below, and it names the
--- sha256 of every component tarball for every target.
+-- Trust runs through the manifest: its hash is pinned below, and it names the sha256
+-- of every component tarball for every target.
 FETCH = function(tmp_dir, opts)
   local manifest = "channel-rust-" .. opts.version .. ".toml"
   envy.fetch({ source = DIST .. manifest, sha256 = hashes[opts.version] }, { dest = tmp_dir })
-  local pkgs, renames = read_manifest(envy.path.join(tmp_dir, manifest))
+  local channel = envy.toml.read(envy.path.join(tmp_dir, manifest))
 
   local wanted = {}
   for _, name in ipairs(BASE) do wanted[#wanted + 1] = { name, host() } end
@@ -75,13 +48,12 @@ FETCH = function(tmp_dir, opts)
   local fetches, seen = {}, {}
   for _, want in ipairs(wanted) do
     local name, target = want[1], want[2]
-    local by_target = pkgs[renames[name] and renames[name].to or name]
-    if not by_target then
-      error("rust " .. opts.version .. " has no component '" .. name .. "'", 0)
-    end
+    local rename = channel.renames[name]
+    local pkg = channel.pkg[rename and rename.to or name]
+    if not pkg then error("rust " .. opts.version .. " has no component '" .. name .. "'", 0) end
     -- rust-src is one tarball for every target, filed under "*".
-    local entry = by_target[target] or by_target["*"]
-    if not entry or entry.available ~= "true" then
+    local entry = pkg.target[target] or pkg.target["*"]
+    if not (entry and entry.available) then
       error("rust " .. opts.version .. " has no '" .. name .. "' for " .. target, 0)
     end
     if not seen[entry.xz_url] then
@@ -99,15 +71,11 @@ STAGE = { strip = 2, only = { "!manifest.in" } }
 
 -- rust-objcopy looks for libLLVM only in its own `../lib`, the target's library
 -- directory, where only llvm-tools puts one; rustup covers for that by setting the
--- loader's search path for every tool it starts. A link there instead lets rustc
--- strip debuginfo, as release builds do by default, with no such variable.
--- A function, not a string: with no function verb envy extracts straight into the
--- package, and a string BUILD would run in an empty stage directory.
-BUILD = function()
-  if envy.PLATFORM == "windows" then return end
-  return 'cd "lib/rustlib/' .. host() .. '/lib" && for f in ../../../libLLVM*; do\n' ..
-      '  [ -e "${f##*/}" ] || ln -s "$f" .\ndone'
-end
+-- loader's search path for every tool it starts. A link there instead lets rustc strip
+-- debuginfo, as release builds do by default, with no such variable.
+BUILD = (envy.PLATFORM ~= "windows") and
+    'cd "lib/rustlib/' .. host() .. '/lib" && for f in ../../../libLLVM*; do\n' ..
+    '  [ -e "${f##*/}" ] || ln -s "$f" .\ndone' or nil
 
 PRODUCTS = function(opts)
   local tools = { "cargo", "rustc", "rustdoc", "rustfmt", "cargo-fmt", "cargo-clippy",
@@ -121,20 +89,19 @@ PRODUCTS = function(opts)
   return products
 end
 
--- Cargo keeps its registry, git checkouts and `cargo install` output under
--- `<root>/.envy/cargo`; CARGO_INSTALL_ROOT too, so one set in the caller's
--- environment cannot send installs elsewhere. RUSTC and RUSTDOC point cargo at the
--- binaries themselves rather than the project's bin dir wrappers, which would cost
--- an envy launch on every rustc cargo starts.
-ENV = function(pkg_path, root)
-  local cargo = envy.path.join(root, ".envy", "cargo")
-  local bin = envy.path.join(pkg_path, "bin")
+-- Cargo keeps its registry, git checkouts and `cargo install` output in its state dir;
+-- CARGO_INSTALL_ROOT too, so one set in the caller's environment cannot send installs
+-- elsewhere. RUSTC and RUSTDOC point cargo at the binaries themselves rather than the
+-- project's bin dir wrappers, which would cost an envy launch on every rustc cargo
+-- starts.
+ENV = function(pkg_dir, pkg_state_dir)
+  local bin = envy.path.join(pkg_dir, "bin")
   return {
-    CARGO_HOME = cargo,
-    CARGO_INSTALL_ROOT = cargo,
+    CARGO_HOME = pkg_state_dir,
+    CARGO_INSTALL_ROOT = pkg_state_dir,
     RUSTC = envy.path.join(bin, "rustc" .. envy.EXE_EXT),
     RUSTDOC = envy.path.join(bin, "rustdoc" .. envy.EXE_EXT),
-    PATH = { prepend = { bin, envy.path.join(cargo, "bin") } },
+    PATH = { prepend = { bin, envy.path.join(pkg_state_dir, "bin") } },
   }
 end
 

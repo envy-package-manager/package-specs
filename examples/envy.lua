@@ -4,7 +4,7 @@
 -- runs against local edits. Real projects use a git source and pinned ref --
 -- see the README.
 --
--- @envy version "0.7.1"
+-- @envy version "0.8.0"
 -- @envy schema "1"
 -- @envy bin "bin"
 -- @envy deploy "true"
@@ -46,13 +46,13 @@ PACKAGES = {
   { spec = "envy.doctest-cpp@r0", bundle = "first-party", options = { version = "2.5.3" } },
 
   -- Go, node, yarn and rust keep their state (modules, caches, global installs)
-  -- under .envy/ in this directory, in a shell activated here.
+  -- under .envy/state/ in this directory, however they're run.
   { spec = "envy.go@r0", bundle = "first-party", options = { version = "1.27.4" } },
 
   { spec = "envy.node@r0", bundle = "first-party", options = { version = "26.13.1" } },
 
   -- Yarn runs on the `node` product above.
-  { spec = "envy.yarn@r0", bundle = "first-party", options = { version = "4.18.1" } },
+  { spec = "envy.yarn@r0", bundle = "first-party", options = { version = "4.19.0" } },
 
   { spec = "envy.rust@r0", bundle = "first-party",
     options = { version = "1.100.0", components = { "rust-src" },

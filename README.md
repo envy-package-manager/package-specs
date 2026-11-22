@@ -1,9 +1,8 @@
 # envy package specs
 
 First-party [envy](https://github.com/envy-package-manager/envy) package specs. The repo
-is one envy bundle: `envy.package-specs@r12`. Needs envy 0.7.1 or newer, the release
-CI runs. An envy older than 0.6.0 installs the specs that declare `ENV` but never applies
-it, so their state lands back in your home directory (see [Environment](#environment)).
+is one envy bundle: `envy.package-specs@r12`. Needs envy 0.8.0 or newer, the release
+CI runs; the specs that declare `ENV` refuse to load on anything older.
 
 ## Use
 
@@ -106,8 +105,9 @@ the binary comes from that revision's
 [CIPD package](https://chrome-infra-packages.appspot.com/p/gn/gn).
 
 Go and Node.js are upstream's own distributions, Node's with npm and npx. Yarn is the
-single-file release of Yarn 4, run by whichever `node` product the manifest provides; it
-depends on one, so a manifest naming yarn without a node fails to resolve. Rust is
+single-file release of Yarn 4, and its `yarn` product is a command that runs it with
+whichever `node` product the manifest provides; a manifest naming yarn without a node
+fails to resolve. A dependent's build runs it with `envy.product_command("yarn")`. Rust is
 rustup's components without rustup: `rustc`, `cargo`, the host's `rust-std`, `clippy`
 and `rustfmt` always, plus any `components` (`rust-src`, `rust-analyzer`, `llvm-tools`)
 and the `rust-std` of each of `targets` (`thumbv7em-none-eabihf`). Nothing reads a
@@ -128,23 +128,21 @@ rather than writing the entry out; see above.
 
 ## Environment
 
-`envy.go`, `envy.node`, `envy.yarn` and `envy.rust` declare `ENV`. In a shell activated in
-the project (envy's shell hook, `eval "$(envy activate zsh)"`, or `envy run --activate`)
-the tool is on `PATH`, and what it writes -- modules, registries, build caches, global
-installs -- lands under `.envy/` in the project root rather than your home directory.
-`envy init` already gitignores `.envy/`. A package that depends on one of these gets the
-same variables in its own build, pointed into that build's temporary directory, so no two
+`envy.go`, `envy.node`, `envy.yarn` and `envy.rust` declare `ENV`, so wherever the tool
+runs -- `./bin/cargo`, an activated shell, `envy run --activate` -- what it writes
+(modules, registries, build caches, global installs) lands in envy's per-package state
+directory, `.envy/state/<spec>/` in the project, rather than your home directory. `envy
+init` already gitignores `.envy/`. A package that depends on one of these gets the same
+variables in its own build, pointed into that build's temporary directory, so no two
 builds share state with each other or with the project. Each spec's `ENV` says which
 variables it sets and why.
 
 Pins hold too: `GOTOOLCHAIN=local` keeps go from downloading whatever toolchain a
 `go.mod` asks for, and there is no rustup to switch rust's.
 
-envy applies `ENV` only to activated shells and dependents' builds, so a product script
-run from a plain shell (`./bin/cargo`) falls back to `~/.cargo`. Two things stay per-user
-even when activated: Go's telemetry counters, which no variable relocates, and the header
-tarballs node-gyp downloads for native addons, since npm warns on every command about the
-variable that would move them.
+Two things stay per-user: Go's telemetry counters, which no variable relocates, and the
+header tarballs node-gyp downloads for native addons, since npm warns on every command
+about the variable that would move them.
 
 ## Layout
 

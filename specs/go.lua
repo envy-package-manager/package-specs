@@ -2,6 +2,8 @@
 IDENTITY = "envy.go@r0"
 EXPORTABLE = true
 
+require("lib.needs_envy_0_8")(IDENTITY)
+
 local platform = require("lib.platform")
 local versions = require("lib.versions")
 
@@ -30,24 +32,23 @@ PRODUCTS = {
   gofmt = "bin/gofmt" .. envy.EXE_EXT,
 }
 
--- Everything go writes lands under `<root>/.envy/go`: modules, build cache and
--- `go install` output. Each variable is set rather than left to derive from GOPATH,
--- so a GOMODCACHE or GOBIN in the caller's environment cannot pull a write back out.
--- `-modcacherw` because go makes the module cache read-only, and a read-only tree
--- defeats `rm -rf`, `git clean`, and envy dropping a dependent's tmp dir.
--- GOTOOLCHAIN=local keeps go from fetching a newer toolchain when go.mod asks for
--- one; the manifest pins the toolchain, so go.mod outgrowing it is an error.
-ENV = function(pkg_path, root)
-  local state = envy.path.join(root, ".envy", "go")
+-- Everything go writes lands in its state dir: modules, build cache and `go install`
+-- output. Each variable is set rather than left to derive from GOPATH, so a GOMODCACHE
+-- or GOBIN in the caller's environment cannot pull a write back out. `-modcacherw`
+-- because go makes the module cache read-only, which defeats `rm -rf .envy` and
+-- `git clean`. GOTOOLCHAIN=local keeps go from fetching a newer toolchain when go.mod
+-- asks for one; the manifest pins the toolchain, so go.mod outgrowing it is an error.
+ENV = function(pkg_dir, pkg_state_dir)
   return {
-    GOROOT = (pkg_path:gsub("[/\\]$", "")),
-    GOPATH = state,
-    GOMODCACHE = envy.path.join(state, "pkg", "mod"),
-    GOCACHE = envy.path.join(state, "cache"),
-    GOBIN = envy.path.join(state, "bin"),
+    GOROOT = pkg_dir,
+    GOPATH = pkg_state_dir,
+    GOMODCACHE = envy.path.join(pkg_state_dir, "pkg", "mod"),
+    GOCACHE = envy.path.join(pkg_state_dir, "cache"),
+    GOBIN = envy.path.join(pkg_state_dir, "bin"),
     GOTOOLCHAIN = "local",
     GOFLAGS = { append = "-modcacherw", sep = " " },
-    PATH = { prepend = { envy.path.join(pkg_path, "bin"), envy.path.join(state, "bin") } },
+    PATH = { prepend = { envy.path.join(pkg_dir, "bin"),
+                         envy.path.join(pkg_state_dir, "bin") } },
   }
 end
 
