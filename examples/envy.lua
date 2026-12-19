@@ -4,10 +4,11 @@
 -- runs against local edits. Real projects use a git source and pinned ref --
 -- see the README.
 --
--- @envy version "0.4.9"
+-- @envy version "0.9.1"
 -- @envy schema "1"
 -- @envy bin "bin"
 -- @envy deploy "true"
+-- @envy platforms "all"
 -- @envy root "true"
 
 BUNDLES = {

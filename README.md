@@ -1,9 +1,8 @@
 # envy package specs
 
 First-party [envy](https://github.com/envy-package-manager/envy) package specs. The repo
-is one envy bundle: `envy.package-specs@r12`. Needs envy 0.4.9 or newer, for
-`envy.loadenv_bundle`, `ENVY_BUNDLE`, a bundled module reading its caller's globals, and
-`envy.extract_all`'s `archives`.
+is one envy bundle: `envy.package-specs@r12`. Needs envy 0.9.1 or newer, the release
+`examples/envy.lua` pins and CI installs with.
 
 ## Use
 
@@ -61,10 +60,10 @@ escalate to an options hash.
 `VENDOR_ROOT` is read when a builder runs, not when the helper loads, so it can be set
 either side of the `envy.loadenv_bundle` call, and it is read from whichever file reached
 the helper — envy hands a bundled module the globals of its caller, so these builders work
-the same in an imported fragment as in a root manifest. envy reads the global itself from
-the root manifest alone, and refuses a fragment that sets one the root has not spliced in
-(`VENDOR_ROOT = envy.import("sub").VENDOR_ROOT`). Vendor paths anchor on the root project
-either way.
+the same in a subproject as in a root manifest. envy reads the global itself from the root
+manifest alone, and refuses a subproject that sets one the root has not adopted
+(`VENDOR_ROOT = envy.subproject("sub").VENDOR_ROOT`). Vendor paths anchor on the root
+project either way.
 
 The trailing table holds both halves of an entry: keys `envy.github@r1` declares
 (`tag`, `asset`, `sha256`, `strip`, `only`, `archives`, `dest`) become its options, and
