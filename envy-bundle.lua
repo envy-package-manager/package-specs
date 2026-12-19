@@ -1,5 +1,5 @@
 -- @envy schema "1"
-BUNDLE = "envy.package-specs@r11"
+BUNDLE = "envy.package-specs@r12"
 
 SPECS = {
   ["envy.cmake@r2"] = "specs/cmake.lua",
@@ -10,7 +10,7 @@ SPECS = {
   ["envy.protobuf@r2"] = "specs/protobuf.lua",
   ["envy.python@r5"] = "specs/python.lua",
   ["envy.ruff@r4"] = "specs/ruff.lua",
-  ["envy.swig@r3"] = "specs/swig.lua",
+  ["envy.swig@r4"] = "specs/swig.lua",
   ["envy.ty@r4"] = "specs/ty.lua",
   ["envy.uv@r4"] = "specs/uv.lua",
 }

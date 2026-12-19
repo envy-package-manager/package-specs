@@ -1,7 +1,7 @@
 # envy package specs
 
 First-party [envy](https://github.com/envy-package-manager/envy) package specs. The repo
-is one envy bundle: `envy.package-specs@r11`. Needs envy 0.4.9 or newer, for
+is one envy bundle: `envy.package-specs@r12`. Needs envy 0.4.9 or newer, for
 `envy.loadenv_bundle`, `ENVY_BUNDLE`, a bundled module reading its caller's globals, and
 `envy.extract_all`'s `archives`.
 
@@ -11,7 +11,7 @@ is one envy bundle: `envy.package-specs@r11`. Needs envy 0.4.9 or newer, for
 -- your envy.lua
 BUNDLES = {
   ["first-party"] = {
-    identity = "envy.package-specs@r11",
+    identity = "envy.package-specs@r12",
     source = "https://github.com/envy-package-manager/package-specs.git",
     ref = "<commit sha>",
   },
@@ -87,7 +87,7 @@ a module it loads from a bundle.
 | `envy.protobuf@r2` | `version` | `protoc` `protobuf_includes` |
 | `envy.python@r5` | `version` `release` `provide_python` `provide_python3` | `python<maj>.<min>`, plus `python`/`python3` when asked |
 | `envy.ruff@r4` | `version` | `ruff` |
-| `envy.swig@r3` | `version` | `swig` `swiglibdir` |
+| `envy.swig@r4` | `version` | `swig` `swiglibdir` |
 | `envy.ty@r4` | `version` | `ty` |
 | `envy.uv@r4` | `version` | `uv` `uvx` |
 

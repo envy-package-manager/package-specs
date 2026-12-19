@@ -12,7 +12,7 @@
 
 BUNDLES = {
   ["first-party"] = {
-    identity = "envy.package-specs@r11",
+    identity = "envy.package-specs@r12",
     source = envy.abspath(".."),
   },
 }
@@ -41,7 +41,7 @@ PACKAGES = {
 
   { spec = "envy.protobuf@r2", bundle = "first-party", options = { version = "36.2" } },
 
-  { spec = "envy.swig@r3", bundle = "first-party", options = { version = "4.5.1" } },
+  { spec = "envy.swig@r4", bundle = "first-party", options = { version = "4.5.1" } },
 
   { spec = "envy.doctest-cpp@r0", bundle = "first-party", options = { version = "2.5.3" } },
 
