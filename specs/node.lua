@@ -48,8 +48,8 @@ PRODUCTS = {
 -- `npm install -g` would write into the cache. The prefix, npm's cache and corepack's
 -- (node 24 and older ship it) all land in the state dir. The npm names are lowercase
 -- because npm exports its config to child processes that way, and a second spelling
--- of one name leaves which wins to npm. Node's own dir stays on PATH for the scripts
--- npm runs, which find `node` there.
+-- of one name leaves which wins to npm. Only the prefix's executables join PATH: `node`
+-- itself is reached as a product, through the bin dir, by npm's scripts too.
 --
 -- node-gyp's header cache stays per-user: its `devdir` is not an npm config, and npm
 -- warns on every run about an `npm_config_` name it does not know.
@@ -58,9 +58,8 @@ ENV = function(pkg_dir, pkg_state_dir)
     npm_config_prefix = envy.path.trim(pkg_state_dir),
     npm_config_cache = envy.path.join(pkg_state_dir, "cache"),
     COREPACK_HOME = envy.path.join(pkg_state_dir, "corepack"),
-    PATH = { prepend = platform.WINDOWS
-        and { envy.path.trim(pkg_dir), envy.path.trim(pkg_state_dir) }
-        or { envy.path.join(pkg_dir, "bin"), envy.path.join(pkg_state_dir, "bin") } },
+    PATH = { prepend = platform.WINDOWS and envy.path.trim(pkg_state_dir)
+        or envy.path.join(pkg_state_dir, "bin") },
   }
 end
 

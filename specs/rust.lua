@@ -89,17 +89,13 @@ end
 
 -- Cargo keeps its registry, git checkouts and `cargo install` output in its state dir;
 -- CARGO_INSTALL_ROOT too, so one set in the caller's environment cannot send installs
--- elsewhere. RUSTC and RUSTDOC point cargo at the binaries themselves rather than the
--- project's bin dir wrappers, which would cost an envy launch on every rustc cargo
--- starts.
+-- elsewhere. Only those installs join PATH: cargo finds rustc, rustdoc and its own
+-- subcommands as products, through the bin dir.
 ENV = function(pkg_dir, pkg_state_dir)
-  local bin = envy.path.join(pkg_dir, "bin")
   return {
     CARGO_HOME = envy.path.trim(pkg_state_dir),
     CARGO_INSTALL_ROOT = envy.path.trim(pkg_state_dir),
-    RUSTC = envy.path.join(bin, "rustc" .. envy.EXE_EXT),
-    RUSTDOC = envy.path.join(bin, "rustdoc" .. envy.EXE_EXT),
-    PATH = { prepend = { bin, envy.path.join(pkg_state_dir, "bin") } },
+    PATH = { prepend = envy.path.join(pkg_state_dir, "bin") },
   }
 end
 

@@ -35,7 +35,8 @@ PRODUCTS = {
 -- or GOBIN in the caller's environment cannot pull a write back out. The module cache
 -- stays read-only, as go makes it; `envy state clean go` removes it anyway.
 -- GOTOOLCHAIN=local keeps go from fetching a newer toolchain when go.mod asks for one;
--- the manifest pins the toolchain, so go.mod outgrowing it is an error.
+-- the manifest pins the toolchain, so go.mod outgrowing it is an error. Only GOBIN joins
+-- PATH: `go` itself is reached as a product, through the bin dir.
 ENV = function(pkg_dir, pkg_state_dir)
   return {
     GOROOT = envy.path.trim(pkg_dir),
@@ -44,8 +45,7 @@ ENV = function(pkg_dir, pkg_state_dir)
     GOCACHE = envy.path.join(pkg_state_dir, "cache"),
     GOBIN = envy.path.join(pkg_state_dir, "bin"),
     GOTOOLCHAIN = "local",
-    PATH = { prepend = { envy.path.join(pkg_dir, "bin"),
-                         envy.path.join(pkg_state_dir, "bin") } },
+    PATH = { prepend = envy.path.join(pkg_state_dir, "bin") },
   }
 end
 
