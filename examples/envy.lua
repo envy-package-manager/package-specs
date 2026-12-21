@@ -40,6 +40,8 @@ PACKAGES = {
   { spec = "envy.gn@r5", bundle = "first-party",
     options = { ref = "03c15cfc6da5480fb7c14c412fb8c169cc26019d" } },
 
+  { spec = "envy.siso@r0", bundle = "first-party", options = { version = "1.6.15" } },
+
   { spec = "envy.protobuf@r3", bundle = "first-party", options = { version = "37.1" } },
 
   { spec = "envy.swig@r4", bundle = "first-party", options = { version = "4.5.1" } },

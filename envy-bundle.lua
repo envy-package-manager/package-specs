@@ -13,6 +13,7 @@ SPECS = {
   ["envy.python@r6"] = "specs/python.lua",
   ["envy.ruff@r5"] = "specs/ruff.lua",
   ["envy.rust@r0"] = "specs/rust.lua",
+  ["envy.siso@r0"] = "specs/siso.lua",
   ["envy.swig@r4"] = "specs/swig.lua",
   ["envy.ty@r5"] = "specs/ty.lua",
   ["envy.uv@r5"] = "specs/uv.lua",

@@ -89,6 +89,7 @@ a module it loads from a bundle.
 | `envy.python@r6` | `version` `release` `provide_python` `provide_python3` | `python<maj>.<min>`, plus `python`/`python3` when asked |
 | `envy.ruff@r5` | `version` | `ruff` |
 | `envy.rust@r0` | `version` `components` `targets` | `cargo` `rustc` `rustdoc` `rustfmt` `cargo-fmt` `cargo-clippy` `clippy-driver`, plus `rust-analyzer` when asked |
+| `envy.siso@r0` | `version` | `siso` |
 | `envy.swig@r4` | `version` | `swig` `swiglibdir` |
 | `envy.ty@r5` | `version` | `ty` |
 | `envy.uv@r5` | `version` | `uv` `uvx` |
@@ -103,6 +104,9 @@ statically links itself, and uses the prebuilt swigwin on Windows. Python comes 
 the one spec without a `version` because it cuts no releases: `ref` is a git revision and
 the binary comes from that revision's
 [CIPD package](https://chrome-infra-packages.appspot.com/p/gn/gn).
+[Siso](https://chromium.googlesource.com/build/+/refs/heads/main/siso), Chromium's
+Ninja-compatible builder, comes from CIPD too, but its releases are `siso/v<version>`
+tags, so it takes a `version` and its hash table records each tag's revision.
 
 Go and Node.js are upstream's own distributions; `npm` and `npx` are commands that run
 npm's scripts on that node. Yarn is the single-file release of Yarn 4, and its `yarn`
