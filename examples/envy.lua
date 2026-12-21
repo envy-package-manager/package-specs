@@ -4,15 +4,16 @@
 -- runs against local edits. Real projects use a git source and pinned ref --
 -- see the README.
 --
--- @envy version "0.8.0"
+-- @envy version "0.9.1"
 -- @envy schema "1"
 -- @envy bin "bin"
 -- @envy deploy "true"
+-- @envy platforms "all"
 -- @envy root "true"
 
 BUNDLES = {
   ["first-party"] = {
-    identity = "envy.package-specs@r12",
+    identity = "envy.package-specs@r13",
     source = envy.abspath(".."),
   },
 }
@@ -41,7 +42,7 @@ PACKAGES = {
 
   { spec = "envy.protobuf@r2", bundle = "first-party", options = { version = "36.2" } },
 
-  { spec = "envy.swig@r3", bundle = "first-party", options = { version = "4.5.1" } },
+  { spec = "envy.swig@r4", bundle = "first-party", options = { version = "4.5.1" } },
 
   { spec = "envy.doctest-cpp@r0", bundle = "first-party", options = { version = "2.5.3" } },
 

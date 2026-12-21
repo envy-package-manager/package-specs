@@ -1,5 +1,5 @@
 -- @envy schema "1"
-IDENTITY = "envy.swig@r3"
+IDENTITY = "envy.swig@r4"
 EXPORTABLE = true
 
 local platform = require("lib.platform")
@@ -74,14 +74,10 @@ BUILD = function(install_dir, stage_dir, fetch_dir, tmp_dir, opts)
   -- hermetic: an absolute PCRE2_CONFIG suppresses the PATH search outright, so
   -- a system PCRE2 (Homebrew, apt) can never be picked up, and a missing local
   -- one fails the build instead of silently falling back to the host.
-  return envy.template([[
-Tools/pcre-build.sh
-./configure --prefix={{prefix}} PCRE2_CONFIG={{pcre2_config}}
-make -j
-]], {
-    prefix = install_dir,
-    pcre2_config = envy.path.join(stage_dir, "pcre/pcre-swig-install/bin/pcre2-config"),
-  })
+  local pcre2_config = envy.path.join(stage_dir, "pcre/pcre-swig-install/bin/pcre2-config")
+  return "Tools/pcre-build.sh\n" ..
+      "./configure --prefix=" .. install_dir .. " PCRE2_CONFIG=" .. pcre2_config .. "\n" ..
+      "make -j\n"
 end
 
 INSTALL = function(install_dir, stage_dir, fetch_dir, tmp_dir, opts)
