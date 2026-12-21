@@ -2,8 +2,6 @@
 IDENTITY = "envy.node@r0"
 EXPORTABLE = true
 
-require("lib.needs_envy_0_8")(IDENTITY)
-
 local platform = require("lib.platform")
 local versions = require("lib.versions")
 
@@ -28,30 +26,40 @@ end
 
 STAGE = { strip = 1 }
 
--- Windows puts the executables at the archive root, as `.cmd` launchers for npm.
--- Unix npm and npx are symlinks to scripts that find `node` on PATH.
-local bin = platform.WINDOWS and "" or "bin/"
+-- npm and npx run their own scripts on this package's node rather than through the
+-- archive's launchers: a POSIX `#!/usr/bin/env node` symlink would take whatever node
+-- is first on PATH, and a Windows `.cmd` puts cmd's parser between npm and its args.
+local function npm_script(name)
+  return {
+    command = function(pkg_dir)
+      return { "{{node}}", envy.path.join(pkg_dir, platform.WINDOWS and "" or "lib",
+        "node_modules", "npm", "bin", name .. "-cli.js") }
+    end,
+  }
+end
 
 PRODUCTS = {
-  node = bin .. "node" .. envy.EXE_EXT,
-  npm = bin .. (platform.WINDOWS and "npm.cmd" or "npm"),
-  npx = bin .. (platform.WINDOWS and "npx.cmd" or "npx"),
+  node = (platform.WINDOWS and "" or "bin/") .. "node" .. envy.EXE_EXT,
+  npm = npm_script("npm"),
+  npx = npm_script("npx"),
 }
 
 -- npm's default prefix is the node install itself, so without a prefix of its own
 -- `npm install -g` would write into the cache. The prefix, npm's cache and corepack's
 -- (node 24 and older ship it) all land in the state dir. The npm names are lowercase
 -- because npm exports its config to child processes that way, and a second spelling
--- of one name leaves which wins to npm.
+-- of one name leaves which wins to npm. Node's own dir stays on PATH for the scripts
+-- npm runs, which find `node` there.
 --
 -- node-gyp's header cache stays per-user: its `devdir` is not an npm config, and npm
 -- warns on every run about an `npm_config_` name it does not know.
 ENV = function(pkg_dir, pkg_state_dir)
   return {
-    npm_config_prefix = pkg_state_dir,
+    npm_config_prefix = envy.path.trim(pkg_state_dir),
     npm_config_cache = envy.path.join(pkg_state_dir, "cache"),
     COREPACK_HOME = envy.path.join(pkg_state_dir, "corepack"),
-    PATH = { prepend = platform.WINDOWS and { pkg_dir, pkg_state_dir }
+    PATH = { prepend = platform.WINDOWS
+        and { envy.path.trim(pkg_dir), envy.path.trim(pkg_state_dir) }
         or { envy.path.join(pkg_dir, "bin"), envy.path.join(pkg_state_dir, "bin") } },
   }
 end
@@ -59,40 +67,40 @@ end
 -- https://nodejs.org/dist/
 -- Hashes come from the `SHASUMS256.txt` in each release directory.
 hashes = {
-  ["22.23.5"] = {
+  ["22.24.0"] = {
     ["darwin-arm64"] =
-    "d0c68c321161bb2c6483efea9a343010dea8e5e7f60d73c6a7eba140016d662f",
+    "f9ae3f7a1f6b2824904a30a5c9bb0b9cd9ef0d8fbc1f1c9545adaa5bc8f071b8",
     ["darwin-x64"] =
-    "d68bf234a07781141dfca61ae4461c24560f70bd53223d76a41529eb02e8554e",
+    "69056ebc84cffca68420333923a49f5add99040b42d3245d72d55f21b0f09322",
     ["linux-arm64"] =
-    "2babb9eb5264860d540849f4b064a6fbdebcdc323657d9d382ce23d313fd5e09",
+    "2c80687029b236cb3db838be270e061391b6cee0bf32ac9aa303a3f15c405152",
     ["linux-x64"] =
-    "cdeb8670a0c81f51b4dc4ac61919f9b1ad917b304bf8221eb939570663d240f8",
+    "d97f6cf3dcda8aac8401ffc168b0e6b6debb387a10816752e40e4bc88de33fa2",
     ["win-x64"] =
-    "4a191082e9706866830379d577d2cc8a50c776fcd9436a8d061b063ed0d9a0e3",
+    "4263b6f719b291ceec663d4416100e745429f3981e76eb97d362409e635e3366",
   },
-  ["24.22.3"] = {
+  ["24.24.0"] = {
     ["darwin-arm64"] =
-    "1d64136c8a43d648d1b3bad10797a4c995b1ca032d2bde8799de43b37f058fe5",
+    "b44dda7ea8b483f634fc68905757ce3f75f20a52467d748a12dfc364eb605960",
     ["darwin-x64"] =
-    "4daeec962855c1a6e66cda398a25037319dc1bbd4a0939188b3547afbbfb6490",
+    "9f749d88dc6e897408052afabe47634f9543b3f79a1e019324cbc8adba4c4862",
     ["linux-arm64"] =
-    "6e51a2ada00f0011cc266f65d98922b403d7ad88f809ca2aa615a5fe1ce6e86c",
+    "1d72b6c0f94bed300f455af7a57c373b1b899cf6768c51176b336a200db5de31",
     ["linux-x64"] =
-    "4f2b175a6d53a5c617a80dba2676238a0688cef28c6da4eba35c7d844e66fcfb",
+    "e18f625c59096773a08eabc889e41a9b44a265478ca3ad36441b66f8216dde17",
     ["win-x64"] =
-    "e612af99f626ab415ea225af6bce5c971feb448cb5cae250bb1c3fa50c5f7d9f",
+    "97cde0e6f2bfc44422cdb37ea507ca06f257b8bd70852ee532d44684e46561fc",
   },
-  ["26.13.1"] = {
+  ["26.15.1"] = {
     ["darwin-arm64"] =
-    "af6202f5370a3a5209e85dc543758dfd9f44c8726626a236730cd603a67a8559",
+    "6c0bb15defe2f5ce840456c1fbb47a9e53a5783ae6a6da0014b73bb81f0d2d20",
     ["darwin-x64"] =
-    "2693310b2820f9350d29524f21344e1c623875bab773457d55b2aceb9670716f",
+    "ebe87985d5839d0a8e44eadaab59b7beb8c06e5f76edd492c3f00c4859311fc9",
     ["linux-arm64"] =
-    "89e1853138db51e8b82d3e98ba9c0d3f2956a28e5e55ea1b7e12d25aae92d5dd",
+    "47740c479c839dec174bfffccda8207540211c4d33031759fa168472f2fa6420",
     ["linux-x64"] =
-    "5c063e46bab0fbc1c17cc445d7ff129cbdcd0471be6ed83b6ab864f8143bc864",
+    "382e7f8a496c242fcfa2063d23d7904cb5b0629a6cb059e26548f047511e41ae",
     ["win-x64"] =
-    "e2edda75bfb089654705cf65a13b58933bfd5f57148e8ebda916f58a2474f1f7",
+    "d2547f11d5f9b9d227c73ae32ce7c47ea9acfdf1fe77421268909c5e0c37de1e",
   },
 }

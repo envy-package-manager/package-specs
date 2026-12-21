@@ -17,7 +17,7 @@ BUNDLES = {
 }
 
 PACKAGES = {
-  { spec = "envy.cmake@r3", bundle = "first-party", options = { version = "4.5.1" } },
+  { spec = "envy.cmake@r3", bundle = "first-party", options = { version = "4.5.2" } },
   { spec = "envy.ninja@r0", bundle = "first-party", options = { version = "1.13.2" } },
 }
 ```
@@ -85,7 +85,7 @@ a module it loads from a bundle.
 | `envy.go@r0` | `version` | `go` `gofmt` |
 | `envy.ninja@r0` | `version` | `ninja` |
 | `envy.node@r0` | `version` | `node` `npm` `npx` |
-| `envy.protobuf@r2` | `version` | `protoc` `protobuf_includes` |
+| `envy.protobuf@r3` | `version` | `protoc` `protobuf_includes` |
 | `envy.python@r6` | `version` `release` `provide_python` `provide_python3` | `python<maj>.<min>`, plus `python`/`python3` when asked |
 | `envy.ruff@r5` | `version` | `ruff` |
 | `envy.rust@r0` | `version` `components` `targets` | `cargo` `rustc` `rustdoc` `rustfmt` `cargo-fmt` `cargo-clippy` `clippy-driver`, plus `rust-analyzer` when asked |
@@ -104,10 +104,10 @@ the one spec without a `version` because it cuts no releases: `ref` is a git rev
 the binary comes from that revision's
 [CIPD package](https://chrome-infra-packages.appspot.com/p/gn/gn).
 
-Go and Node.js are upstream's own distributions, Node's with npm and npx. Yarn is the
-single-file release of Yarn 4, and its `yarn` product is a command that runs it with
-whichever `node` product the manifest provides; a manifest naming yarn without a node
-fails to resolve. A dependent's build runs it with `envy.product_command("yarn")`. Rust is
+Go and Node.js are upstream's own distributions; `npm` and `npx` are commands that run
+npm's scripts on that node. Yarn is the single-file release of Yarn 4, and its `yarn`
+product is a command that runs it on whichever `node` product the manifest provides; a
+manifest naming yarn without a node fails to resolve. Rust is
 rustup's components without rustup: `rustc`, `cargo`, the host's `rust-std`, `clippy`
 and `rustfmt` always, plus any `components` (`rust-src`, `rust-analyzer`, `llvm-tools`)
 and the `rust-std` of each of `targets` (`thumbv7em-none-eabihf`). Nothing reads a
@@ -132,10 +132,11 @@ rather than writing the entry out; see above.
 runs -- `./bin/cargo`, an activated shell, `envy run --activate` -- what it writes
 (modules, registries, build caches, global installs) lands in envy's per-package state
 directory, `.envy/state/<spec>/` in the project, rather than your home directory. `envy
-init` already gitignores `.envy/`. A package that depends on one of these gets the same
-variables in its own build, pointed into that build's temporary directory, so no two
-builds share state with each other or with the project. Each spec's `ENV` says which
-variables it sets and why.
+init` already gitignores `.envy/`; `envy state` lists the dirs and `envy state clean go`
+empties one, Go's read-only module cache included. A package that depends on one of
+these gets the same variables in its own build, pointed into that build's temporary
+directory, so no two builds share state with each other or with the project. Each
+spec's `ENV` says which variables it sets and why.
 
 Pins hold too: `GOTOOLCHAIN=local` keeps go from downloading whatever toolchain a
 `go.mod` asks for, and there is no rustup to switch rust's.

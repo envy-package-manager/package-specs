@@ -122,4 +122,14 @@ hashes = {
     ["windows-x86_64"] =
     "bfe6eadb245dc8213e0d3feea316b520cb2aae92f5667ffd76059ba6b05c430c",
   },
+  ["4.5.2"] = {
+    ["macos-universal"] =
+    "55d0cc30ab949dfa074a84cce5b90b45554ed035e032cd6470bc8dae09e86778",
+    ["linux-x86_64"] =
+    "0a00a79ae6bf9f829d9b88a9b1a770db7a5d6fc188cc18cdec698916ec9c257a",
+    ["linux-aarch64"] =
+    "293b43e1be5c99147cdbe5eac3b217991df9da70657f45f04bf017d809faf553",
+    ["windows-x86_64"] =
+    "146cb18047db605762c0ac1297fc52236d6d03ac0b866a40bbd680534d96d01d",
+  },
 }

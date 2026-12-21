@@ -2,8 +2,6 @@
 IDENTITY = "envy.rust@r0"
 EXPORTABLE = true
 
-require("lib.needs_envy_0_8")(IDENTITY)
-
 local versions = require("lib.versions")
 
 local hashes -- version -> sha256 of its channel manifest, populated at the bottom of this file
@@ -97,8 +95,8 @@ end
 ENV = function(pkg_dir, pkg_state_dir)
   local bin = envy.path.join(pkg_dir, "bin")
   return {
-    CARGO_HOME = pkg_state_dir,
-    CARGO_INSTALL_ROOT = pkg_state_dir,
+    CARGO_HOME = envy.path.trim(pkg_state_dir),
+    CARGO_INSTALL_ROOT = envy.path.trim(pkg_state_dir),
     RUSTC = envy.path.join(bin, "rustc" .. envy.EXE_EXT),
     RUSTDOC = envy.path.join(bin, "rustdoc" .. envy.EXE_EXT),
     PATH = { prepend = { bin, envy.path.join(pkg_state_dir, "bin") } },
@@ -111,5 +109,5 @@ end
 hashes = {
   ["1.98.0"] = "3f7d139b73bbbd0004ef6e58b430831c68cdad2b1f64ee2eb35d54c09199489a",
   ["1.99.0"] = "ce6dddc886364f8d786514771212cebe9b731ba82d6b859951c6b0ccc516b6a2",
-  ["1.100.0"] = "3051e859570f64a8c5acb9d09e87425db52c7d97287c67e8f6d57d7d34ef9258",
+  ["1.100.1"] = "5b7037aed7436905b9c8ebc5af92554df9e045408a294a8f08f216ff7687d273",
 }

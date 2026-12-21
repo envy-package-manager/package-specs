@@ -248,4 +248,40 @@ hashes = {
     ["x86_64-pc-windows-msvc"] =
     "92d13fdcf8ca8a8c635723397f2824e5c758831f96b7a6a8966d7c2a8a0fe769",
   },
+  ["3.13.18+20261215"] = {
+    ["aarch64-apple-darwin"] =
+    "6ad47cac88184b0b23167ac7554c3a11f73f455c0df8420f4c32ec18a992759a",
+    ["x86_64-apple-darwin"] =
+    "b6f820dda322f480ac51012a3ea5ae5ea3a6bfb805dcd6869421e18c20d237f9",
+    ["aarch64-unknown-linux-gnu"] =
+    "ab618cd301e5868469a7226485fb769f8fa87bd5a1c37e45d0b926e01667583a",
+    ["x86_64_v3-unknown-linux-gnu"] =
+    "e75e81975dd3c4c8e50872a40bf15cdfd9f9a9a24176c438f759c3ba9921d66c",
+    ["x86_64-pc-windows-msvc"] =
+    "3a46491073f9dfbd0174fc62cba52e0432e17becc531a5cb8e3502e9000540d8",
+  },
+  ["3.14.11+20261215"] = {
+    ["aarch64-apple-darwin"] =
+    "3a6941beec77f6dae5163b514498f3e802557e9a19c1147d5c8654a327c7c273",
+    ["x86_64-apple-darwin"] =
+    "f6096ca557084ef3f7f40ee1b5cf45e4ee0d751c46fd9176404656a0fc68e1d9",
+    ["aarch64-unknown-linux-gnu"] =
+    "b1fb2a3a790f5d191f94ba59b0a7b53409058e9d87c566d909d3d5104a389bdd",
+    ["x86_64_v3-unknown-linux-gnu"] =
+    "2184103737c0ebcc62033f6ac737899e0dcc7d975652997526f874b2383dbb66",
+    ["x86_64-pc-windows-msvc"] =
+    "3b3923367b10bf36a0d0e198ee9e3b350704c317876e62bff2c087d03753acaa",
+  },
+  ["3.15.3+20261215"] = {
+    ["aarch64-apple-darwin"] =
+    "51d13719be1159281476524d55993a4a6d96da226a4bf4fe58a1e1113872c5ce",
+    ["x86_64-apple-darwin"] =
+    "288623d835f9d22a106d1439675cd829d129d2a12b32c74337f6d7ba293bfa8a",
+    ["aarch64-unknown-linux-gnu"] =
+    "f531e9b2f341b7d1bc31fd9b30a676cf70ba455eb58a3160d0dd65a43f5d97e8",
+    ["x86_64_v3-unknown-linux-gnu"] =
+    "08357f9e4942c5a0e3cfca75af615c432cf112fa98c86c0694d75ff08adf6033",
+    ["x86_64-pc-windows-msvc"] =
+    "d64b3e05f44649702cecbf37a698afbe31486a937280c85a230b7acea58584f4",
+  },
 }

@@ -90,4 +90,16 @@ hashes = {
     ["x86_64-pc-windows-msvc"] =
     "3ba361f2edda769040daffb52580d4a9a5f54f7c6040d222fd634aa70d2b9145",
   },
+  ["1.5.0"] = {
+    ["aarch64-apple-darwin"] =
+    "96d7d389ffea673a1e5e2c4123a47eb59ea5726af0ffa120f9f7e3925afc2d0b",
+    ["x86_64-apple-darwin"] =
+    "64919a4531c11e0af258d966fd0f87cb8e9db60d708885be50be695f2dce80ca",
+    ["aarch64-unknown-linux-musl"] =
+    "d346323aa67b1d38c0f4479ba7d649058e3affa90287ea03a42788a93dc2e431",
+    ["x86_64-unknown-linux-musl"] =
+    "5e399a0d6299b2781657aa3fe1602d3ec18d47a39a262dd31f00be56be0a0023",
+    ["x86_64-pc-windows-msvc"] =
+    "6178f2e7631fff8021a6cdcb89a0720ea5139c73a90c765988e75d6fbba5da41",
+  },
 }

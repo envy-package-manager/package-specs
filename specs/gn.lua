@@ -90,4 +90,12 @@ hashes = {
     ["mac-arm64"] = "a6674b4c75702e3301740905758ffe9db6146755d6f115ff1abe45ebde4e0586",
     ["windows-amd64"] = "0990e3a9f458fd8713e724f6916145df030e26ba4ecee5a237bc6ad41a2319b0",
   },
+  -- 2026-12-20 "Fix foreach() leaking shadowed outer-scope variables"
+  ["03c15cfc6da5480fb7c14c412fb8c169cc26019d"] = {
+    ["linux-amd64"] = "cfe8cb3bf26b01d3f4330b515308a3418c7bda504f762f1d3a514f62bc049304",
+    ["linux-arm64"] = "352197c3f4fba70cd31758f1c615d8a4ef97b8c8c06ccfa4b0a73939209f4e02",
+    ["mac-amd64"] = "cbf7fba5521d7d022ada10b2ba9e4e1eafdd26f6a280487e23dd11f74d30dcd1",
+    ["mac-arm64"] = "5457ecd411c8c7d4b4d5777e3a324a4f27b828504d1b9ee563f9371498d068ae",
+    ["windows-amd64"] = "6a37fc805129875956499ead1df575fcdd518f93ffe5ca095bb0061a52b1760c",
+  },
 }

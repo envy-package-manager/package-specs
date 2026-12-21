@@ -16,12 +16,14 @@ for manifest in "$@"; do
   if ! envy install --manifest "$manifest"; then
     problem="envy install failed"
   elif ! paths=$(envy product --manifest "$manifest" --json |
-                   jq -r '.[] | if type == "array" then .[0] else . end'); then
+                   jq -r '.[] | if type == "array"
+                                then .[] | select(test("^(/|[A-Za-z]:[\\\\/])"))
+                                else . end'); then
     problem="envy could not list the products"
   else
     # Every product in this bundle is a path into a package, or a command whose
-    # program is one; a command's other files are path products of their own.
-    # jq on Windows writes CRLF.
+    # absolute arguments are: its program and the files it runs. jq on Windows
+    # writes CRLF.
     while IFS= read -r path; do
       path=${path%$'\r'}
       if [[ -n "$path" && ! -e "$path" ]]; then

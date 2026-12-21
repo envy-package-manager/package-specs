@@ -1,5 +1,5 @@
 -- @envy schema "1"
-IDENTITY = "envy.protobuf@r2"
+IDENTITY = "envy.protobuf@r3"
 EXPORTABLE = true
 
 local github = require("lib.github")
@@ -58,5 +58,12 @@ hashes = {
     ["linux-aarch_64"] = "8b8f18bd2b30346efbc698dd5a73dd7c805f3ef8380f6dfc95c768f3f1852f6a",
     ["linux-x86_64"] = "121f6c7afe1d4d0e3ea6aab9432038599250134cbf4474cb1167d2c7decd4278",
     win64 = "f0c128dc0d8492eceece83bb459a4c0e316764b929ffbf1aa416357fd644edd3",
+  },
+  ["37.1"] = {
+    ["osx-aarch_64"] = "54960dc0dd71d714d653ec2050bd3f3b0e8393f4c3f174dffc89445e5cee601f",
+    ["osx-x86_64"] = "47eb86a5ea0eed207916b81534774ab046036a66c2678cc3c2310c41cda9c2ed",
+    ["linux-aarch_64"] = "9a7af4dd2e1fbfd72d84cf8c98733198d0aae28966871e57dca5e90236cc7462",
+    ["linux-x86_64"] = "46f17ec11a31c78aee697c1e588924b8a3c85d72ffbd10690f6b617a331e4bd8",
+    win64 = "45c8ba4bd45cee831504da9a1bd410e5c50e3a48bf658553de5586071e7640c0",
   },
 }

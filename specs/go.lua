@@ -2,8 +2,6 @@
 IDENTITY = "envy.go@r0"
 EXPORTABLE = true
 
-require("lib.needs_envy_0_8")(IDENTITY)
-
 local platform = require("lib.platform")
 local versions = require("lib.versions")
 
@@ -34,19 +32,18 @@ PRODUCTS = {
 
 -- Everything go writes lands in its state dir: modules, build cache and `go install`
 -- output. Each variable is set rather than left to derive from GOPATH, so a GOMODCACHE
--- or GOBIN in the caller's environment cannot pull a write back out. `-modcacherw`
--- because go makes the module cache read-only, which defeats `rm -rf .envy` and
--- `git clean`. GOTOOLCHAIN=local keeps go from fetching a newer toolchain when go.mod
--- asks for one; the manifest pins the toolchain, so go.mod outgrowing it is an error.
+-- or GOBIN in the caller's environment cannot pull a write back out. The module cache
+-- stays read-only, as go makes it; `envy state clean go` removes it anyway.
+-- GOTOOLCHAIN=local keeps go from fetching a newer toolchain when go.mod asks for one;
+-- the manifest pins the toolchain, so go.mod outgrowing it is an error.
 ENV = function(pkg_dir, pkg_state_dir)
   return {
-    GOROOT = pkg_dir,
-    GOPATH = pkg_state_dir,
+    GOROOT = envy.path.trim(pkg_dir),
+    GOPATH = envy.path.trim(pkg_state_dir),
     GOMODCACHE = envy.path.join(pkg_state_dir, "pkg", "mod"),
     GOCACHE = envy.path.join(pkg_state_dir, "cache"),
     GOBIN = envy.path.join(pkg_state_dir, "bin"),
     GOTOOLCHAIN = "local",
-    GOFLAGS = { append = "-modcacherw", sep = " " },
     PATH = { prepend = { envy.path.join(pkg_dir, "bin"),
                          envy.path.join(pkg_state_dir, "bin") } },
   }
@@ -55,28 +52,28 @@ end
 -- https://go.dev/dl/
 -- Hashes come from https://go.dev/dl/?mode=json&include=all.
 hashes = {
-  ["1.26.11"] = {
+  ["1.26.12"] = {
     ["darwin-arm64"] =
-    "e3a42e67a7a8acf450ebada2b074c7ca863000ca514907b7185b45e8f5cdff57",
+    "8b4ad658d0e26c675a8ea1577dd19720e0abaa71d1b74745fb780e271889674d",
     ["darwin-amd64"] =
-    "394baae971332f2bc783d6e2004ae57101479bd3b06ed8209a3fe3570d4ce498",
+    "2fe7122cfcb50fd1e41e804402900c9ff142bd00aa9e4ffaa0de4f0340b0b5e6",
     ["linux-arm64"] =
-    "6c2f29b458b5add0835f18b776f69c8881a6d88428f1484a6da55755e620757e",
+    "f9d17b1a3568a74cf5ff519f43de64dd6b90460fb0fc875324b3df8aba991428",
     ["linux-amd64"] =
-    "9849f4e04ee35303714e34fbc3ac8ab44ea3e448a95aa182f91e3b9b79c710ec",
+    "625e6b3f7170876645a980a9c5813c1bba8b3182ba2d06f002b8dcbb599b9f1f",
     ["windows-amd64"] =
-    "71ae086f0137e665f855a811cc119152b6a783e0bbc1b906e709f46d80141eb0",
+    "9c7ccefaccc9865cc5493fb02f6eddc053d45acbc6e86f30ab6c400613d7fcf4",
   },
-  ["1.27.4"] = {
+  ["1.27.5"] = {
     ["darwin-arm64"] =
-    "91a44a2b8a716600ad94a4f143e156116620db8828086a6e3602291be9bd0bb4",
+    "fc3e42ad253316ca380b8c79650e5949a2070035240bcba14020400eef19d2b0",
     ["darwin-amd64"] =
-    "2b799377704ef12db39bd254995d5c348c9cc8d86562ca817724390e56c38f43",
+    "830cfc7aa9cac957f03908131bee2a0e0e5d5b22f1596e2b5dcdd8740e1ee597",
     ["linux-arm64"] =
-    "3392582988a273a87ab5043ee1b2c9c17a2c3c00580bf9326c47a2e0aaaeac92",
+    "6646f0fca41f88090aef3ebbfc2b93a80b33c329f16f8a140302809eea0ebbdb",
     ["linux-amd64"] =
-    "7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840",
+    "174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91",
     ["windows-amd64"] =
-    "178ab98950ac69ab25069307dc6ade79f3816e414cce95b4da166a115cde1e7e",
+    "d32fac0b088b92c35df5c230fd5e8a71f3b68c5196c5c53dd349cbcb989e1847",
   },
 }
