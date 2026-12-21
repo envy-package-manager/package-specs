@@ -6,9 +6,12 @@ local versions = require("lib.versions")
 
 local hashes -- version -> sha256, populated at the bottom of this file
 
--- Yarn runs on whichever node the project provides: list envy.node (or any spec with a
--- `node` product) beside it.
-DEPENDENCIES = { { product = "node", needed_by = "install" } }
+-- Yarn runs on whichever `node` product the project provides, else on this bundle's
+-- envy.node at the newest LTS.
+DEPENDENCIES = {
+  { product = "node", needed_by = "install",
+    weak = { spec = "envy.node@r0", bundle = true, options = { version = "26.15.1" } } },
+}
 
 OPTIONS = function() versions.validate(hashes) end
 

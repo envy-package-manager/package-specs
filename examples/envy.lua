@@ -4,10 +4,9 @@
 -- runs against local edits. Real projects use a git source and pinned ref --
 -- see the README.
 --
--- @envy version "0.9.1"
+-- @envy version "0.9.2"
 -- @envy schema "1"
 -- @envy bin "bin"
--- @envy deploy "true"
 -- @envy platforms "all"
 -- @envy root "true"
 
@@ -54,7 +53,7 @@ PACKAGES = {
 
   { spec = "envy.node@r0", bundle = "first-party", options = { version = "26.15.1" } },
 
-  -- Yarn runs on the `node` product above.
+  -- Yarn runs on the `node` product above; without one, on the envy.node its spec names.
   { spec = "envy.yarn@r0", bundle = "first-party", options = { version = "4.19.0" } },
 
   { spec = "envy.rust@r0", bundle = "first-party",

@@ -44,3 +44,4 @@ luac.out
 examples/bin/
 examples/vendor/
 examples/.envy/
+examples/.luarc.json

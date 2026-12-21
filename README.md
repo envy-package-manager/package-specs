@@ -1,7 +1,7 @@
 # envy package specs
 
 First-party [envy](https://github.com/envy-package-manager/envy) package specs. The repo
-is one envy bundle: `envy.package-specs@r13`. Needs envy 0.9.1 or newer, the release
+is one envy bundle: `envy.package-specs@r13`. Needs envy 0.9.2 or newer, the release
 `examples/envy.lua` pins and CI installs with.
 
 ## Use
@@ -110,8 +110,8 @@ tags, so it takes a `version` and its hash table records each tag's revision.
 
 Go and Node.js are upstream's own distributions; `npm` and `npx` are commands that run
 npm's scripts on that node. Yarn is the single-file release of Yarn 4, and its `yarn`
-product is a command that runs it on whichever `node` product the manifest provides; a
-manifest naming yarn without a node fails to resolve. Rust is
+product is a command that runs it on whichever `node` product the manifest provides, or
+on envy.node's newest LTS when the manifest has none. Rust is
 rustup's components without rustup: `rustc`, `cargo`, the host's `rust-std`, `clippy`
 and `rustfmt` always, plus any `components` (`rust-src`, `rust-analyzer`, `llvm-tools`)
 and the `rust-std` of each of `targets` (`thumbv7em-none-eabihf`). Nothing reads a
@@ -187,6 +187,5 @@ from an empty cache, on each pull request and nightly: an upstream artifact can 
 vanish without a commit here. It reads the versions out of the specs, so a new one is
 covered as soon as its hashes land. A spec whose `OPTIONS` does not constrain exactly one
 option to `choices` has to say how to enumerate it in `.github/ci/cases.lua`; CI fails
-until it does. A spec that resolves only beside another one (yarn needs a `node`) names
-its companion there too. Only the checked-out revisions are tested, since a broken one is fixed by
-cutting the next.
+until it does. envy itself fails an install whose products did not land. Only the
+checked-out revisions are tested, since a broken one is fixed by cutting the next.
