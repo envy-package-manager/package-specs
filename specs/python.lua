@@ -1,5 +1,5 @@
 -- @envy schema "1"
-IDENTITY = "envy.python@r5"
+IDENTITY = "envy.python@r6"
 EXPORTABLE = true
 
 local github = require("lib.github")
@@ -211,5 +211,77 @@ hashes = {
     "03824b4b32d5c14c422b641d41540d4bf32621bb11fbb72286ff7574db066ed6",
     ["x86_64-pc-windows-msvc"] =
     "5fc81405bbe4d0372302970372cde44fa0d755a0148a7d291168fba3e605a2f5",
+  },
+  ["3.13.18+20261110"] = {
+    ["aarch64-apple-darwin"] =
+    "11c316dfa24e1184e91de3c1434ed1d3e986c30b2d7a0273257067efe611a677",
+    ["x86_64-apple-darwin"] =
+    "a942bf40b7c1219bd05f57b5d449eff5c79fb5cadb781f3d08a8fa27a170e436",
+    ["aarch64-unknown-linux-gnu"] =
+    "160b0ca941266cd8f0e0dda7fd355ce1089df50d15853ea8cd99f4599067db39",
+    ["x86_64_v3-unknown-linux-gnu"] =
+    "a90849ebf4588dcc6805b731871355d16ffb42c458c4d3ae930640389ac867a1",
+    ["x86_64-pc-windows-msvc"] =
+    "1ec789d7dd44b9551673b6abea4194ae0b0a77a66a18a96faf2aca3f0ce61757",
+  },
+  ["3.14.10+20261110"] = {
+    ["aarch64-apple-darwin"] =
+    "d14291578918474f3b02d2530c90dcba30efa7ccc0e3b01ae1bfeebbbbcd9f6a",
+    ["x86_64-apple-darwin"] =
+    "d03fefb70eca64498bf045da3e7b81c531dfa94524ba25fda8ccca5c8d536d04",
+    ["aarch64-unknown-linux-gnu"] =
+    "7e6b0d554a93c15186993ee0254c54a590a1dcc8aaf0564f3ada3d76a1d331da",
+    ["x86_64_v3-unknown-linux-gnu"] =
+    "85362da10ec861de23b66ead5c2ca67d235a3f52f3208481a131cab0279d9fd9",
+    ["x86_64-pc-windows-msvc"] =
+    "362018de5d1db9567072c6672a211d9c7e024cf8c42fc11183079c773dd0956a",
+  },
+  ["3.15.2+20261110"] = {
+    ["aarch64-apple-darwin"] =
+    "53af18af034de253bac9b08d95c861d5b08a6d46a87ec5c9d8b34577fe48b4ad",
+    ["x86_64-apple-darwin"] =
+    "15807b2f364aa77636ff87760ab60e12f3fb547022232d54d0334bbf9b3eb2d3",
+    ["aarch64-unknown-linux-gnu"] =
+    "56246cc19968bbfc32a92a2c7887fa2fd4ba1917976dccb2d0ee3e43468b1b3d",
+    ["x86_64_v3-unknown-linux-gnu"] =
+    "1ba61dafaaa4889db4f754c9cb16a897d233de473bbc887613fb1b58eab0022c",
+    ["x86_64-pc-windows-msvc"] =
+    "92d13fdcf8ca8a8c635723397f2824e5c758831f96b7a6a8966d7c2a8a0fe769",
+  },
+  ["3.13.18+20261215"] = {
+    ["aarch64-apple-darwin"] =
+    "6ad47cac88184b0b23167ac7554c3a11f73f455c0df8420f4c32ec18a992759a",
+    ["x86_64-apple-darwin"] =
+    "b6f820dda322f480ac51012a3ea5ae5ea3a6bfb805dcd6869421e18c20d237f9",
+    ["aarch64-unknown-linux-gnu"] =
+    "ab618cd301e5868469a7226485fb769f8fa87bd5a1c37e45d0b926e01667583a",
+    ["x86_64_v3-unknown-linux-gnu"] =
+    "e75e81975dd3c4c8e50872a40bf15cdfd9f9a9a24176c438f759c3ba9921d66c",
+    ["x86_64-pc-windows-msvc"] =
+    "3a46491073f9dfbd0174fc62cba52e0432e17becc531a5cb8e3502e9000540d8",
+  },
+  ["3.14.11+20261215"] = {
+    ["aarch64-apple-darwin"] =
+    "3a6941beec77f6dae5163b514498f3e802557e9a19c1147d5c8654a327c7c273",
+    ["x86_64-apple-darwin"] =
+    "f6096ca557084ef3f7f40ee1b5cf45e4ee0d751c46fd9176404656a0fc68e1d9",
+    ["aarch64-unknown-linux-gnu"] =
+    "b1fb2a3a790f5d191f94ba59b0a7b53409058e9d87c566d909d3d5104a389bdd",
+    ["x86_64_v3-unknown-linux-gnu"] =
+    "2184103737c0ebcc62033f6ac737899e0dcc7d975652997526f874b2383dbb66",
+    ["x86_64-pc-windows-msvc"] =
+    "3b3923367b10bf36a0d0e198ee9e3b350704c317876e62bff2c087d03753acaa",
+  },
+  ["3.15.3+20261215"] = {
+    ["aarch64-apple-darwin"] =
+    "51d13719be1159281476524d55993a4a6d96da226a4bf4fe58a1e1113872c5ce",
+    ["x86_64-apple-darwin"] =
+    "288623d835f9d22a106d1439675cd829d129d2a12b32c74337f6d7ba293bfa8a",
+    ["aarch64-unknown-linux-gnu"] =
+    "f531e9b2f341b7d1bc31fd9b30a676cf70ba455eb58a3160d0dd65a43f5d97e8",
+    ["x86_64_v3-unknown-linux-gnu"] =
+    "08357f9e4942c5a0e3cfca75af615c432cf112fa98c86c0694d75ff08adf6033",
+    ["x86_64-pc-windows-msvc"] =
+    "d64b3e05f44649702cecbf37a698afbe31486a937280c85a230b7acea58584f4",
   },
 }

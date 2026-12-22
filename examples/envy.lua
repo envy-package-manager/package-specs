@@ -4,16 +4,15 @@
 -- runs against local edits. Real projects use a git source and pinned ref --
 -- see the README.
 --
--- @envy version "0.9.1"
+-- @envy version "0.9.2"
 -- @envy schema "1"
 -- @envy bin "bin"
--- @envy deploy "true"
 -- @envy platforms "all"
 -- @envy root "true"
 
 BUNDLES = {
   ["first-party"] = {
-    identity = "envy.package-specs@r12",
+    identity = "envy.package-specs@r13",
     source = envy.abspath(".."),
   },
 }
@@ -23,28 +22,43 @@ VENDOR_ROOT = "vendor"
 local gh = envy.loadenv_bundle("first-party", "lib.github")
 
 PACKAGES = {
-  { spec = "envy.python@r5", bundle = "first-party",
-    options = { version = "3.13.18", release = "20261026", provide_python3 = true } },
+  { spec = "envy.python@r6", bundle = "first-party",
+    options = { version = "3.13.18", release = "20261215", provide_python3 = true } },
 
-  { spec = "envy.uv@r4", bundle = "first-party", options = { version = "0.13.5" } },
+  { spec = "envy.uv@r5", bundle = "first-party", options = { version = "0.14.0" } },
 
-  { spec = "envy.ruff@r4", bundle = "first-party", options = { version = "0.17.2" } },
+  { spec = "envy.ruff@r5", bundle = "first-party", options = { version = "0.17.8" } },
 
-  { spec = "envy.ty@r4", bundle = "first-party", options = { version = "0.0.92" } },
+  { spec = "envy.ty@r5", bundle = "first-party", options = { version = "1.5.0" } },
 
-  { spec = "envy.cmake@r2", bundle = "first-party", options = { version = "4.4.4" } },
+  { spec = "envy.cmake@r3", bundle = "first-party", options = { version = "4.5.2" } },
 
   { spec = "envy.ninja@r0", bundle = "first-party", options = { version = "1.13.2" } },
 
   -- GN is keyed by git revision, not version -- see the README.
-  { spec = "envy.gn@r4", bundle = "first-party",
-    options = { ref = "938087829fcbcc8fd87835ee301dd522c7637685" } },
+  { spec = "envy.gn@r5", bundle = "first-party",
+    options = { ref = "03c15cfc6da5480fb7c14c412fb8c169cc26019d" } },
 
-  { spec = "envy.protobuf@r2", bundle = "first-party", options = { version = "36.2" } },
+  { spec = "envy.siso@r0", bundle = "first-party", options = { version = "1.6.15" } },
+
+  { spec = "envy.protobuf@r3", bundle = "first-party", options = { version = "37.1" } },
 
   { spec = "envy.swig@r4", bundle = "first-party", options = { version = "4.5.1" } },
 
   { spec = "envy.doctest-cpp@r0", bundle = "first-party", options = { version = "2.5.3" } },
+
+  -- Go, node, yarn and rust keep their state (modules, caches, global installs)
+  -- under .envy/state/ in this directory, however they're run.
+  { spec = "envy.go@r0", bundle = "first-party", options = { version = "1.27.5" } },
+
+  { spec = "envy.node@r0", bundle = "first-party", options = { version = "26.15.1" } },
+
+  -- Yarn runs on the `node` product above; without one, on the envy.node its spec names.
+  { spec = "envy.yarn@r0", bundle = "first-party", options = { version = "4.19.0" } },
+
+  { spec = "envy.rust@r0", bundle = "first-party",
+    options = { version = "1.100.1", components = { "rust-src" },
+                targets = { "thumbv7em-none-eabihf" } } },
 
   -- One asset of a release, unpacked, with the archive's top directory stripped.
   gh.release("nanoprintf", "charlesnicholson/nanoprintf", {

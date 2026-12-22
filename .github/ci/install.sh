@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install each manifest given, and check that every product it declares landed.
+# Install each manifest given. envy fails an install whose products did not land.
 # Carries on past a failure so one run reports every broken manifest, each as an
 # annotation on the workflow run.
 #
@@ -11,28 +11,12 @@ failed=0
 for manifest in "$@"; do
   name=${manifest##*/}
   echo "::group::$name"
-
-  problem=""
-  if ! envy install --manifest "$manifest"; then
-    problem="envy install failed"
-  elif ! paths=$(envy product --manifest "$manifest" --json | jq -r '.[]'); then
-    problem="envy could not list the products"
-  else
-    # Every product in this bundle is a path into its package. jq on Windows
-    # writes CRLF.
-    while IFS= read -r path; do
-      path=${path%$'\r'}
-      if [[ -n "$path" && ! -e "$path" ]]; then
-        echo "missing: $path"
-        problem="a product is missing from the installed package"
-      fi
-    done <<<"$paths"
-  fi
-
+  envy install --manifest "$manifest"
+  status=$?
   echo "::endgroup::"
 
-  if [[ -n "$problem" ]]; then
-    echo "::error title=$name::$problem"
+  if (( status != 0 )); then
+    echo "::error title=$name::envy install failed"
     failed=1
   fi
 done

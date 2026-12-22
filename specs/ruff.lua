@@ -1,5 +1,5 @@
 -- @envy schema "1"
-IDENTITY = "envy.ruff@r4"
+IDENTITY = "envy.ruff@r5"
 EXPORTABLE = true
 
 local hashes -- version -> triple -> sha256, populated at the bottom of this file
@@ -77,5 +77,29 @@ hashes = {
     "d6407f429ef15e558cbe980d30a67f27d02e3d2f72780be141ee006b2fdf7df3",
     ["x86_64-pc-windows-msvc"] =
     "6f4de58abd7c8de2e8702a89fc0f221e6ca858ad23e25c658c707d83a48c79a0",
+  },
+  ["0.17.6"] = {
+    ["aarch64-apple-darwin"] =
+    "72a886253072cd1bb6a5978a33a5a7add848ee315a8b0f1589f164a11c26328d",
+    ["x86_64-apple-darwin"] =
+    "5e554db9c2663e1b84911446cab0a9fd4aa6d9a14dc751a4869d2f92209dcb70",
+    ["aarch64-unknown-linux-musl"] =
+    "dc96feed20df78c9498106cd2483e710a4db8b00b13a75954b2a37bc9f61e65c",
+    ["x86_64-unknown-linux-musl"] =
+    "3c8d5a4264558df8b1587ce32409b658069b6a1ef5bfe4d279431eb1db62a183",
+    ["x86_64-pc-windows-msvc"] =
+    "00c5d5793d308e8575b16b7303527110dd49bd02d46db0a8668b0eefdca14c2e",
+  },
+  ["0.17.8"] = {
+    ["aarch64-apple-darwin"] =
+    "4a03725c823daa642e533db3a50b8d76b11149626ec39b0bcc1ad4b356704f5b",
+    ["x86_64-apple-darwin"] =
+    "5e195932481573e33ff329a081bf115d0f6aa551d81375810e6a23dcdedf6fb4",
+    ["aarch64-unknown-linux-musl"] =
+    "4c2f3c40d424e66fb888fad9b4fdae1f08459f45ddd09bb5b517cbdeac41e2aa",
+    ["x86_64-unknown-linux-musl"] =
+    "fdd7fac9ac7658db5c045c6683438e08e3f524f9bad68ed7e898b96e3915b96e",
+    ["x86_64-pc-windows-msvc"] =
+    "ed862f3aa59beac013c20006dc283b2b8db9ffe2eae04d2fbe36e2ada9c2bed0",
   },
 }

@@ -126,7 +126,7 @@ local function manifest(bundle, envy_version, identity, options)
     '-- @envy version "' .. envy_version .. '"',
     '-- @envy schema "1"',
     '-- @envy bin "bin"',
-    '-- @envy deploy "false"',
+    '-- @envy platforms "all"',
     "",
     "BUNDLES = {",
     "  ci = { identity = " .. string.format("%q", bundle) ..

@@ -1,5 +1,5 @@
 -- @envy schema "1"
-IDENTITY = "envy.gn@r4"
+IDENTITY = "envy.gn@r5"
 EXPORTABLE = true
 
 local versions = require("lib.versions")
@@ -81,5 +81,21 @@ hashes = {
     ["mac-amd64"] = "ff9d6afcadf79621840f2fb1a4d6dd62a1bffb5c677cfa0a4416abf2528947a3",
     ["mac-arm64"] = "a61b46e5e40a8c7b152c7509defb4194153a1ffa51c257732f892a2968752ce9",
     ["windows-amd64"] = "819f01138f8c4530b71f9316c7d16dd9e1f8cc5d72aa08a6e19980f05c857879",
+  },
+  -- 2026-11-17 "Remove undefined declarations in src/gn headers"
+  ["f126a26ef94d5c4620d0e7d06e2390bc621d846a"] = {
+    ["linux-amd64"] = "2f4a30c4071a4d2ae0fe541585f3118407a97bdc060bb011c280c44614d17866",
+    ["linux-arm64"] = "9dfb06d3e46a4a0f21aab53d04ff5b9c67fb5f6af907d0d0d23bf63289d0f758",
+    ["mac-amd64"] = "2d3995e7765f71994e166936ad558906cd4d6dfab633fa7fb3d8586e24eb91ad",
+    ["mac-arm64"] = "a6674b4c75702e3301740905758ffe9db6146755d6f115ff1abe45ebde4e0586",
+    ["windows-amd64"] = "0990e3a9f458fd8713e724f6916145df030e26ba4ecee5a237bc6ad41a2319b0",
+  },
+  -- 2026-12-20 "Fix foreach() leaking shadowed outer-scope variables"
+  ["03c15cfc6da5480fb7c14c412fb8c169cc26019d"] = {
+    ["linux-amd64"] = "cfe8cb3bf26b01d3f4330b515308a3418c7bda504f762f1d3a514f62bc049304",
+    ["linux-arm64"] = "352197c3f4fba70cd31758f1c615d8a4ef97b8c8c06ccfa4b0a73939209f4e02",
+    ["mac-amd64"] = "cbf7fba5521d7d022ada10b2ba9e4e1eafdd26f6a280487e23dd11f74d30dcd1",
+    ["mac-arm64"] = "5457ecd411c8c7d4b4d5777e3a324a4f27b828504d1b9ee563f9371498d068ae",
+    ["windows-amd64"] = "6a37fc805129875956499ead1df575fcdd518f93ffe5ca095bb0061a52b1760c",
   },
 }
